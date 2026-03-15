@@ -48,7 +48,7 @@ td{padding:10px 12px;font-size:12px;border-bottom:1px solid rgba(45,106,79,0.08)
 tr:last-child td{border-bottom:none;}
 tr:hover td{background:rgba(45,106,79,0.04);}
 .price-cell{display:flex;align-items:center;gap:6px;}
-.price-input{background:rgba(45,106,79,0.08);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-family:'DM Mono',monospace;font-size:13px;color:var(--brown);width:120px;transition:all 0.2s;outline:none;-webkit-appearance:none;}
+.price-input{background:rgba(45,106,79,0.08);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:'DM Mono',monospace;font-size:16px;color:var(--brown);width:120px;transition:all 0.2s;outline:none;-webkit-appearance:none;}
 .price-input:focus{border-color:var(--green);background:white;box-shadow:0 0 0 3px rgba(45,106,79,0.15);}
 .currency{font-size:11px;color:var(--green);font-family:'DM Mono',monospace;}
 .unit-badge{background:rgba(45,106,79,0.12);color:var(--green-mid);padding:2px 7px;border-radius:20px;font-size:10px;font-family:'DM Mono',monospace;white-space:nowrap;}
@@ -74,9 +74,9 @@ tr:hover td{background:rgba(45,106,79,0.04);}
 .cost-value.costo{color:var(--green);}
 .cost-value.ganancia{color:var(--pos);}
 .cost-value.ganancia.negative{color:var(--red);}
-.pvp-row{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border);}
+.pvp-row{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border);flex-wrap:wrap;}
 .pvp-label{font-size:11px;font-family:'DM Mono',monospace;color:var(--green);flex:1;}
-.pvp-input{background:white;border:1.5px solid var(--green);border-radius:8px;padding:6px 10px;font-family:'DM Mono',monospace;font-size:13px;color:var(--brown);width:130px;outline:none;text-align:right;-webkit-appearance:none;}
+.pvp-input{background:white;border:1.5px solid var(--green);border-radius:8px;padding:8px 10px;font-family:'DM Mono',monospace;font-size:16px;color:var(--brown);width:100%;outline:none;text-align:right;-webkit-appearance:none;}
 .pvp-input:focus{box-shadow:0 0 0 3px rgba(45,106,79,0.2);}
 .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
 .stat-card{background:var(--surface);border-radius:12px;border:1px solid var(--border);padding:14px 12px;text-align:center;box-shadow:0 2px 12px var(--shadow);}
@@ -90,7 +90,10 @@ tr:hover td{background:rgba(45,106,79,0.04);}
 #toast.show{transform:translateY(0);opacity:1;}
 .panel{display:none;}
 .panel.active{display:block;}
-select.filter-select{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--brown);outline:none;cursor:pointer;width:100%;-webkit-appearance:none;}
+select.filter-select{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:16px;color:var(--brown);outline:none;cursor:pointer;width:100%;-webkit-appearance:none;}
+/* mobile: r3 tercio blocks stack vertically */
+.r3-bloques{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:20px;}
+@media(min-width:480px){.r3-bloques{grid-template-columns:1fr 1fr 1fr;}}
 @media(min-width:640px){
   header{padding:0 24px;height:64px;}
   .logo{font-size:18px;}
@@ -103,6 +106,9 @@ select.filter-select{background:var(--surface);border:1.5px solid var(--border);
   .products-grid{grid-template-columns:repeat(2,1fr);}
   .summary-grid{grid-template-columns:repeat(3,1fr);}
   #toast{left:auto;width:320px;text-align:left;}
+  .price-input{font-size:13px;}
+  .pvp-input{font-size:13px;width:130px;}
+  select.filter-select{font-size:13px;}
 }
 @media(min-width:1024px){
   header{padding:0 32px;height:72px;}
@@ -712,7 +718,7 @@ function calcularRegla3(){
   const dc=diff>=0?'var(--pos)':'var(--red)';
   const di=diff>=0?'▲':'▼';
   res.innerHTML=`
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px;">
+    <div class="r3-bloques">
       <div style="background:rgba(45,106,79,0.1);border-radius:14px;padding:18px;border:2px solid rgba(45,106,79,0.3);text-align:center;">
         <div style="font-size:10px;font-family:'DM Mono',monospace;color:var(--green);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">🌿 Materia Prima</div>
         <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--brown);">Gs. ${Math.round(mp).toLocaleString('es-PY')}</div>
